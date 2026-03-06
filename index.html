@@ -4,334 +4,257 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Broke Boys Services</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#0a0a0a;color:white;font-family:Inter,Arial}
+body{margin:0;font-family:Inter,sans-serif;background:#0b0b0b;color:#eee}
+header{padding:50px 20px;text-align:center;background:linear-gradient(180deg,#1a120c,#000)}
+header h1{font-family:Cinzel,serif;font-size:48px;letter-spacing:3px;color:#c6a27a;margin-bottom:10px}
+header p{font-size:18px;color:#bbb}
 
-header{
-text-align:center;
-padding:80px 20px 60px;
-background:linear-gradient(180deg,#1a120b,#0a0a0a);
+.services{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:40px}
+.service{background:#1a1a1a;border:1px solid #3a2a1f;padding:25px 35px;border-radius:12px;cursor:pointer;transition:.35s}
+.service:hover{transform:translateY(-6px) scale(1.03);background:#22170f}
+
+.inventory{padding:60px 20px}
+.inventory h2{text-align:center;font-family:Cinzel,serif;color:#c6a27a}
+
+.car-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;margin-top:40px}
+
+.car-card{background:#111;border:1px solid #2d2016;border-radius:12px;padding:20px;text-align:left;transition:.35s;cursor:pointer;position:relative;overflow:hidden}
+
+.car-card::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(198,162,122,.2),transparent);opacity:0;transition:.35s}
+
+.car-card:hover{transform:translateY(-8px) scale(1.02);border-color:#c6a27a}
+.car-card:hover::after{opacity:1}
+
+.car-card h3{font-weight:500;margin:0 0 8px 0}
+.car-card p{font-size:14px;color:#bbb;margin:4px 0}
+
+footer{padding:30px;text-align:center;border-top:1px solid #222;margin-top:50px}
+
+button{background:#c6a27a;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:500}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px}
+
+.modal-content{background:#111;padding:30px;border-radius:12px;width:100%;max-width:520px;border:1px solid #3a2a1f}
+
+.modal-content h3{margin-top:0;font-family:Cinzel,serif;color:#c6a27a}
+
+.modal-content input,.modal-content textarea,.modal-content select{
+width:100%;margin:8px 0;padding:10px;background:#1c1c1c;border:1px solid #333;color:#fff;border-radius:6px
 }
 
-header h1{
-font-family:"Playfair Display",serif;
-font-size:56px;
-letter-spacing:4px;
-margin:0;
-color:#e6d3b3;
-}
-
-header p{
-margin-top:10px;
-color:#b8a98d;
-}
-
-.services{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:20px;
-padding:40px 20px;
-}
-
-.service{
-background:#2a1b12;
-padding:20px 30px;
-border-radius:12px;
-cursor:pointer;
-transition:all .35s ease;
-box-shadow:0 10px 30px rgba(0,0,0,.5);
-}
-
-.service:hover{
-transform:translateY(-8px);
-background:#3a2418;
-}
-
-.hero{
-text-align:center;
-padding:40px 20px;
-}
-
-.hero img{
-width:100%;
-max-width:950px;
-border-radius:14px;
-box-shadow:0 20px 50px rgba(0,0,0,.7);
-}
-
-.section-title{
-text-align:center;
-font-family:"Playfair Display",serif;
-font-size:36px;
-padding:40px 20px 10px;
-color:#e6d3b3;
-}
-
-.inventory{
-padding:30px 20px 60px;
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:25px;
-max-width:1300px;
-margin:auto;
-}
-
-.car{
-background:#1a120b;
-border-radius:12px;
-overflow:hidden;
-box-shadow:0 10px 25px rgba(0,0,0,.5);
-transition:.35s;
-cursor:pointer;
-}
-
-.car:hover{transform:scale(1.05)}
-
-.car img{
-width:100%;
-height:180px;
-object-fit:cover;
-}
-
-.car h3{
-padding:15px;
-margin:0;
-font-size:17px;
-}
-
-.modal{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,.9);
-display:none;
-align-items:center;
-justify-content:center;
-padding:20px;
-z-index:10;
-}
-
-.modal-content{
-background:#1a120b;
-padding:30px;
-border-radius:12px;
-width:100%;
-max-width:520px;
-animation:fade .35s ease;
-}
-
-@keyframes fade{
-from{opacity:0;transform:translateY(20px)}
-to{opacity:1;transform:translateY(0)}
-}
-
-input,textarea{
-padding:12px;
-border:none;
-border-radius:6px;
-width:100%;
-margin-bottom:10px;
-}
-
-button{
-padding:12px;
-background:#7a4c30;
-color:white;
-border:none;
-border-radius:6px;
-cursor:pointer;
-}
-
-button:hover{background:#9a6342}
-
-.close{float:right;font-size:22px;cursor:pointer}
-
-.car-page{
-max-width:900px;
-margin:auto;
-padding:40px 20px;
-text-align:center;
-}
-
-.car-page img{
-width:100%;
-border-radius:12px;
-margin-bottom:20px;
-}
-
-.rental-options{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:10px;
-margin:20px 0;
-}
-
-.option{
-background:#2a1b12;
-padding:10px 16px;
-border-radius:8px;
-}
-
-footer{
-text-align:center;
-padding:40px 20px;
-color:#8c7d65;
-}
-
-@media(max-width:650px){
-header h1{font-size:36px}
-.services{flex-direction:column;align-items:center}
-.service{width:80%;text-align:center}
-}
+.close-btn{float:right;cursor:pointer;font-size:18px;color:#aaa}
+.close-btn:hover{color:#fff}
 </style>
 </head>
 <body>
 
 <header>
 <h1>Broke Boys Services</h1>
-<p>Luxury Rentals Available in New Jersey & New York</p>
+<p>Pretty Much Broke</p>
 </header>
 
 <section class="services">
-<div class="service" onclick="openTicket()">Car Rental</div>
-<div class="service" onclick="openTicket()">House Rental</div>
-<div class="service" onclick="openTicket()">Clothing Supply</div>
-<div class="service" onclick="openTicket()">Other</div>
+<div class="service" onclick="openService()">Car Rental</div>
+<div class="service" onclick="openService()">House Rental</div>
+<div class="service" onclick="openService()">Clothing Supply</div>
+<div class="service" onclick="openService()">Other</div>
 </section>
 
-<div class="hero">
-<img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Lamborghini_Aventador_SVJ.jpg">
+<section class="inventory" id="inventory">
+<h2>Car Rental Inventory</h2>
+
+<div class="car-grid">
+
+<div class="car-card" onclick="openCar('Lamborghini Aventador')">
+<h3>Lamborghini Aventador (2019)</h3>
+<p>Color: Red</p>
+<p>6.5L V12 • ~730 HP</p>
+<p>0–60 mph: ~2.9 sec</p>
+<p>Flagship Lamborghini supercar with extreme performance and aggressive styling.</p>
 </div>
 
-<h2 class="section-title">Car Rental Inventory</h2>
+<div class="car-card" onclick="openCar('Lamborghini Urus')">
+<h3>Lamborghini Urus (2021)</h3>
+<p>Color: Red</p>
+<p>4.0L Twin-Turbo V8 • ~641 HP</p>
+<p>0–60 mph: ~3.5 sec</p>
+<p>Luxury performance SUV combining practicality with supercar speed.</p>
+</div>
 
-<section class="inventory">
+<div class="car-card" onclick="openCar('Porsche 911 GT3RS')">
+<h3>Porsche 911 GT3RS (2020)</h3>
+<p>Color: Red</p>
+<p>4.0L Flat-6 • ~518 HP</p>
+<p>0–60 mph: ~3.0 sec</p>
+<p>Track-focused Porsche built for precision handling and racing performance.</p>
+</div>
 
-<div class="car" onclick="openCar('Lamborghini Aventador','https://upload.wikimedia.org/wikipedia/commons/7/7f/Lamborghini_Aventador_SVJ.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Lamborghini_Aventador_SVJ.jpg"><h3>Lamborghini Aventador</h3></div>
+<div class="car-card" onclick="openCar('Porsche 911 Turbo S')">
+<h3>Porsche 911 Turbo S (2022)</h3>
+<p>Color: Red</p>
+<p>3.8L Twin-Turbo Flat-6 • ~640 HP</p>
+<p>0–60 mph: ~2.6 sec</p>
+<p>Legendary Porsche sports car with blistering acceleration.</p>
+</div>
 
-<div class="car" onclick="openCar('Lamborghini Urus','https://upload.wikimedia.org/wikipedia/commons/0/0f/Lamborghini_Urus.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Lamborghini_Urus.jpg"><h3>Lamborghini Urus</h3></div>
+<div class="car-card" onclick="openCar('Ferrari 458')">
+<h3>Ferrari 458 (2018)</h3>
+<p>Color: Red</p>
+<p>4.5L NA V8 • ~562 HP</p>
+<p>0–60 mph: ~3.3 sec</p>
+<p>Iconic Ferrari known for one of the best sounding V8 engines ever made.</p>
+</div>
 
-<div class="car" onclick="openCar('Porsche GT3RS','https://upload.wikimedia.org/wikipedia/commons/9/91/Porsche_911_GT3_RS.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Porsche_911_GT3_RS.jpg"><h3>Porsche GT3RS</h3></div>
+<div class="car-card" onclick="openCar('Ferrari 488')">
+<h3>Ferrari 488 (2021)</h3>
+<p>Color: Red</p>
+<p>3.9L Twin-Turbo V8 • ~661 HP</p>
+<p>0–60 mph: ~3.0 sec</p>
+<p>Modern Ferrari supercar with stunning Italian design.</p>
+</div>
 
-<div class="car" onclick="openCar('Porsche 911 Turbo S','https://upload.wikimedia.org/wikipedia/commons/8/8c/Porsche_911_Turbo_S.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Porsche_911_Turbo_S.jpg"><h3>Porsche 911 Turbo S</h3></div>
+<div class="car-card" onclick="openCar('BMW M3')">
+<h3>BMW M3 (2023)</h3>
+<p>Color: Black</p>
+<p>3.0L Twin-Turbo I6 • up to 503 HP</p>
+<p>0–60 mph: ~3.8 sec</p>
+<p>High-performance sports sedan blending luxury and track capability.</p>
+</div>
 
-<div class="car" onclick="openCar('Ferrari 458','https://upload.wikimedia.org/wikipedia/commons/9/9f/Ferrari_458_Italia.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Ferrari_458_Italia.jpg"><h3>Ferrari 458</h3></div>
+<div class="car-card" onclick="openCar('McLaren 720S')">
+<h3>McLaren 720S (2020)</h3>
+<p>Color: Blue</p>
+<p>4.0L Twin-Turbo V8 • ~710 HP</p>
+<p>0–60 mph: ~2.7 sec</p>
+<p>Lightweight British supercar with futuristic styling and extreme speed.</p>
+</div>
 
-<div class="car" onclick="openCar('Ferrari 488','https://upload.wikimedia.org/wikipedia/commons/6/6e/Ferrari_488_GTB.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Ferrari_488_GTB.jpg"><h3>Ferrari 488</h3></div>
+<div class="car-card" onclick="openCar('Rolls Royce Wraith')">
+<h3>Rolls-Royce Wraith (2019)</h3>
+<p>Color: Black</p>
+<p>6.6L Twin-Turbo V12 • ~624 HP</p>
+<p>0–60 mph: ~4.4 sec</p>
+<p>Ultra-luxury grand touring coupe with handcrafted interior.</p>
+</div>
 
-<div class="car" onclick="openCar('BMW M3','https://upload.wikimedia.org/wikipedia/commons/4/44/BMW_M3_Competition.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW_M3_Competition.jpg"><h3>BMW M3</h3></div>
+<div class="car-card" onclick="openCar('Rolls Royce Cullinan')">
+<h3>Rolls-Royce Cullinan (2022)</h3>
+<p>Color: Black</p>
+<p>6.75L Twin-Turbo V12 • ~563 HP</p>
+<p>0–60 mph: ~4.8 sec</p>
+<p>The first Rolls-Royce SUV delivering unmatched luxury.</p>
+</div>
 
-<div class="car" onclick="openCar('McLaren 720s','https://upload.wikimedia.org/wikipedia/commons/2/24/McLaren_720S.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/2/24/McLaren_720S.jpg"><h3>McLaren 720s</h3></div>
+<div class="car-card" onclick="openCar('Cadillac Escalade')">
+<h3>Cadillac Escalade (2021)</h3>
+<p>Color: Black</p>
+<p>6.2L V8 • ~420 HP</p>
+<p>Luxury full-size SUV with strong presence and spacious interior.</p>
+</div>
 
-<div class="car" onclick="openCar('Rolls Royce Wraith','https://upload.wikimedia.org/wikipedia/commons/3/34/Rolls-Royce_Wraith.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Rolls-Royce_Wraith.jpg"><h3>Rolls Royce Wraith</h3></div>
+<div class="car-card" onclick="openCar('Mercedes G63 AMG')">
+<h3>Mercedes-AMG G63 (2020)</h3>
+<p>Color: Black</p>
+<p>4.0L Twin-Turbo V8 • ~577 HP</p>
+<p>Legendary off-road SUV with AMG performance.</p>
+</div>
 
-<div class="car" onclick="openCar('Rolls Royce Cullinan','https://upload.wikimedia.org/wikipedia/commons/e/e0/Rolls-Royce_Cullinan.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Rolls-Royce_Cullinan.jpg"><h3>Rolls Royce Cullinan</h3></div>
+<div class="car-card" onclick="openCar('Mercedes Maybach S-Class')">
+<h3>Mercedes-Maybach S-Class (2019)</h3>
+<p>Color: Black</p>
+<p>Luxury flagship sedan designed for ultimate comfort and executive travel.</p>
+</div>
 
-<div class="car" onclick="openCar('Cadillac Escalade','https://upload.wikimedia.org/wikipedia/commons/a/a0/Cadillac_Escalade.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Cadillac_Escalade.jpg"><h3>Cadillac Escalade</h3></div>
+<div class="car-card" onclick="openCar('Mercedes AMG E63')">
+<h3>Mercedes-AMG E63 (2022)</h3>
+<p>Color: Black</p>
+<p>4.0L Twin-Turbo V8 • ~603 HP</p>
+<p>One of the fastest luxury sedans ever built.</p>
+</div>
 
-<div class="car" onclick="openCar('Mercedes G63','https://upload.wikimedia.org/wikipedia/commons/8/8c/Mercedes-AMG_G_63.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Mercedes-AMG_G_63.jpg"><h3>Mercedes G63</h3></div>
+<div class="car-card" onclick="openCar('Mercedes AMG C63')">
+<h3>Mercedes-AMG C63 (2018)</h3>
+<p>Color: Black</p>
+<p>4.0L Twin-Turbo V8 • up to 503 HP</p>
+<p>Compact AMG performance sedan with aggressive power.</p>
+</div>
 
-<div class="car" onclick="openCar('Mercedes Maybach','https://upload.wikimedia.org/wikipedia/commons/5/5f/Mercedes-Maybach_S_Class.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Mercedes-Maybach_S_Class.jpg"><h3>Mercedes Maybach</h3></div>
-
-<div class="car" onclick="openCar('Mercedes E63','https://upload.wikimedia.org/wikipedia/commons/f/f4/Mercedes-AMG_E63.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Mercedes-AMG_E63.jpg"><h3>Mercedes E63</h3></div>
-
-<div class="car" onclick="openCar('Mercedes C63','https://upload.wikimedia.org/wikipedia/commons/3/3c/Mercedes-AMG_C63.jpg')">
-<img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Mercedes-AMG_C63.jpg"><h3>Mercedes C63</h3></div>
-
+</div>
 </section>
+
+<footer>
+<p>Available in New Jersey & New York</p>
+</footer>
 
 <div class="modal" id="carModal">
 <div class="modal-content">
-<span class="close" onclick="closeCar()">&times;</span>
-<div id="carDetails"></div>
-</div>
-</div>
+<span class="close-btn" onclick="closeCar()">✕</span>
+<h3 id="carTitle"></h3>
 
-<div class="modal" id="ticketModal">
-<div class="modal-content">
-<span class="close" onclick="closeTicket()">&times;</span>
-<h2>Rental Quote Request</h2>
-<form onsubmit="sendTicket(event)">
-<input id="fname" placeholder="First Name" required>
-<input id="lname" placeholder="Last Name" required>
-<input id="email" type="email" placeholder="Email" required>
-<input id="country" placeholder="Country">
+<label>Pickup Location</label>
+<select id="location">
+<option>New Jersey</option>
+<option>New York</option>
+</select>
+
+<label>Rental Period</label>
+<select id="period">
+<option>1 Day</option>
+<option>2 Days</option>
+<option>3 Days</option>
+<option>4 Days</option>
+<option>5 Days</option>
+<option>6 Days</option>
+<option>7 Days</option>
+<option>10 Days</option>
+<option>14 Days (2 Weeks)</option>
+</select>
+
+<input id="first" placeholder="First Name">
+<input id="last" placeholder="Last Name">
+<input id="email" placeholder="Email">
 <input id="phone" placeholder="Phone Number">
-<textarea id="desc" placeholder="Describe the rental request"></textarea>
-<button type="submit">Request Quote</button>
-</form>
-</div>
-</div>
+<textarea id="details" placeholder="Additional rental details"></textarea>
 
-<footer>
-Luxury rentals operating in New Jersey and New York
-</footer>
+<button onclick="sendEmail()">Request Quote</button>
+
+</div>
+</div>
 
 <script>
+let selectedCar = ''
 
-function openTicket(){
-document.getElementById('ticketModal').style.display='flex'
-}
-
-function closeTicket(){
-document.getElementById('ticketModal').style.display='none'
-}
-
-function openCar(name,img){
-let html=`
-<div class="car-page">
-<h2>${name}</h2>
-<img src="${img}">
-<p>Rental periods available:</p>
-<div class="rental-options">
-<div class="option">1 Day</div>
-<div class="option">3 Days</div>
-<div class="option">5 Days</div>
-<div class="option">1 Week</div>
-<div class="option">2 Weeks</div>
-</div>
-<p>For exact pricing please submit a rental ticket.</p>
-<button onclick="openTicket()">Request Quote</button>
-</div>`
-
-document.getElementById('carDetails').innerHTML=html
-
-document.getElementById('carModal').style.display='flex'
+function openCar(car){
+ selectedCar = car
+ document.getElementById('carTitle').innerText = car
+ document.getElementById('carModal').style.display='flex'
 }
 
 function closeCar(){
-document.getElementById('carModal').style.display='none'
+ document.getElementById('carModal').style.display='none'
 }
 
-function sendTicket(e){
-e.preventDefault()
-
-let body=`Rental Request:%0D%0A%0D%0AFirst Name: ${fname.value}%0D%0ALast Name: ${lname.value}%0D%0AEmail: ${email.value}%0D%0ACountry: ${country.value}%0D%0APhone: ${phone.value}%0D%0A%0D%0ADescription:%0D%0A${desc.value}`
-
-window.location.href=`mailto:brokeboysservices@gmail.com?subject=Rental Quote&body=${body}`
+function openService(){
+ document.getElementById('carTitle').innerText='Service Request'
+ document.getElementById('carModal').style.display='flex'
 }
 
+function sendEmail(){
+ const first=document.getElementById('first').value
+ const last=document.getElementById('last').value
+ const email=document.getElementById('email').value
+ const phone=document.getElementById('phone').value
+ const location=document.getElementById('location').value
+ const period=document.getElementById('period').value
+ const details=document.getElementById('details').value
+
+ const subject=`Rental Request - ${selectedCar}`
+ const body=`Car: ${selectedCar}%0D%0AName: ${first} ${last}%0D%0AEmail: ${email}%0D%0APhone: ${phone}%0D%0ALocation: ${location}%0D%0ARental Period: ${period}%0D%0ADetails: ${details}`
+
+ window.location.href=`mailto:brokeboysservices@gmail.com?subject=${subject}&body=${body}`
+}
 </script>
 
 </body>
