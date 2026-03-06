@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Broke Boys Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0a0a0a;color:white;font-family:Inter,Arial}
+
+header{
+text-align:center;
+padding:80px 20px 60px;
+background:linear-gradient(180deg,#1a120b,#0a0a0a);
+}
+
+header h1{
+font-family:"Playfair Display",serif;
+font-size:56px;
+letter-spacing:4px;
+margin:0;
+color:#e6d3b3;
+}
+
+header p{
+margin-top:10px;
+color:#b8a98d;
+}
+
+.services{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:40px 20px;
+}
+
+.service{
+background:#2a1b12;
+padding:20px 30px;
+border-radius:12px;
+cursor:pointer;
+transition:all .35s ease;
+box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+.service:hover{
+transform:translateY(-8px);
+background:#3a2418;
+}
+
+.hero{
+text-align:center;
+padding:40px 20px;
+}
+
+.hero img{
+width:100%;
+max-width:950px;
+border-radius:14px;
+box-shadow:0 20px 50px rgba(0,0,0,.7);
+}
+
+.section-title{
+text-align:center;
+font-family:"Playfair Display",serif;
+font-size:36px;
+padding:40px 20px 10px;
+color:#e6d3b3;
+}
+
+.inventory{
+padding:30px 20px 60px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+max-width:1300px;
+margin:auto;
+}
+
+.car{
+background:#1a120b;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,.5);
+transition:.35s;
+cursor:pointer;
+}
+
+.car:hover{transform:scale(1.05)}
+
+.car img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.car h3{
+padding:15px;
+margin:0;
+font-size:17px;
+}
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+z-index:10;
+}
+
+.modal-content{
+background:#1a120b;
+padding:30px;
+border-radius:12px;
+width:100%;
+max-width:520px;
+animation:fade .35s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+input,textarea{
+padding:12px;
+border:none;
+border-radius:6px;
+width:100%;
+margin-bottom:10px;
+}
+
+button{
+padding:12px;
+background:#7a4c30;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{background:#9a6342}
+
+.close{float:right;font-size:22px;cursor:pointer}
+
+.car-page{
+max-width:900px;
+margin:auto;
+padding:40px 20px;
+text-align:center;
+}
+
+.car-page img{
+width:100%;
+border-radius:12px;
+margin-bottom:20px;
+}
+
+.rental-options{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+margin:20px 0;
+}
+
+.option{
+background:#2a1b12;
+padding:10px 16px;
+border-radius:8px;
+}
+
+footer{
+text-align:center;
+padding:40px 20px;
+color:#8c7d65;
+}
+
+@media(max-width:650px){
+header h1{font-size:36px}
+.services{flex-direction:column;align-items:center}
+.service{width:80%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Broke Boys Services</h1>
+<p>Luxury Rentals Available in New Jersey & New York</p>
+</header>
+
+<section class="services">
+<div class="service" onclick="openTicket()">Car Rental</div>
+<div class="service" onclick="openTicket()">House Rental</div>
+<div class="service" onclick="openTicket()">Clothing Supply</div>
+<div class="service" onclick="openTicket()">Other</div>
+</section>
+
+<div class="hero">
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Lamborghini_Aventador_SVJ.jpg">
+</div>
+
+<h2 class="section-title">Car Rental Inventory</h2>
+
+<section class="inventory">
+
+<div class="car" onclick="openCar('Lamborghini Aventador','https://upload.wikimedia.org/wikipedia/commons/7/7f/Lamborghini_Aventador_SVJ.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Lamborghini_Aventador_SVJ.jpg"><h3>Lamborghini Aventador</h3></div>
+
+<div class="car" onclick="openCar('Lamborghini Urus','https://upload.wikimedia.org/wikipedia/commons/0/0f/Lamborghini_Urus.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Lamborghini_Urus.jpg"><h3>Lamborghini Urus</h3></div>
+
+<div class="car" onclick="openCar('Porsche GT3RS','https://upload.wikimedia.org/wikipedia/commons/9/91/Porsche_911_GT3_RS.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Porsche_911_GT3_RS.jpg"><h3>Porsche GT3RS</h3></div>
+
+<div class="car" onclick="openCar('Porsche 911 Turbo S','https://upload.wikimedia.org/wikipedia/commons/8/8c/Porsche_911_Turbo_S.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Porsche_911_Turbo_S.jpg"><h3>Porsche 911 Turbo S</h3></div>
+
+<div class="car" onclick="openCar('Ferrari 458','https://upload.wikimedia.org/wikipedia/commons/9/9f/Ferrari_458_Italia.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Ferrari_458_Italia.jpg"><h3>Ferrari 458</h3></div>
+
+<div class="car" onclick="openCar('Ferrari 488','https://upload.wikimedia.org/wikipedia/commons/6/6e/Ferrari_488_GTB.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Ferrari_488_GTB.jpg"><h3>Ferrari 488</h3></div>
+
+<div class="car" onclick="openCar('BMW M3','https://upload.wikimedia.org/wikipedia/commons/4/44/BMW_M3_Competition.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW_M3_Competition.jpg"><h3>BMW M3</h3></div>
+
+<div class="car" onclick="openCar('McLaren 720s','https://upload.wikimedia.org/wikipedia/commons/2/24/McLaren_720S.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/24/McLaren_720S.jpg"><h3>McLaren 720s</h3></div>
+
+<div class="car" onclick="openCar('Rolls Royce Wraith','https://upload.wikimedia.org/wikipedia/commons/3/34/Rolls-Royce_Wraith.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Rolls-Royce_Wraith.jpg"><h3>Rolls Royce Wraith</h3></div>
+
+<div class="car" onclick="openCar('Rolls Royce Cullinan','https://upload.wikimedia.org/wikipedia/commons/e/e0/Rolls-Royce_Cullinan.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Rolls-Royce_Cullinan.jpg"><h3>Rolls Royce Cullinan</h3></div>
+
+<div class="car" onclick="openCar('Cadillac Escalade','https://upload.wikimedia.org/wikipedia/commons/a/a0/Cadillac_Escalade.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Cadillac_Escalade.jpg"><h3>Cadillac Escalade</h3></div>
+
+<div class="car" onclick="openCar('Mercedes G63','https://upload.wikimedia.org/wikipedia/commons/8/8c/Mercedes-AMG_G_63.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Mercedes-AMG_G_63.jpg"><h3>Mercedes G63</h3></div>
+
+<div class="car" onclick="openCar('Mercedes Maybach','https://upload.wikimedia.org/wikipedia/commons/5/5f/Mercedes-Maybach_S_Class.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Mercedes-Maybach_S_Class.jpg"><h3>Mercedes Maybach</h3></div>
+
+<div class="car" onclick="openCar('Mercedes E63','https://upload.wikimedia.org/wikipedia/commons/f/f4/Mercedes-AMG_E63.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Mercedes-AMG_E63.jpg"><h3>Mercedes E63</h3></div>
+
+<div class="car" onclick="openCar('Mercedes C63','https://upload.wikimedia.org/wikipedia/commons/3/3c/Mercedes-AMG_C63.jpg')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Mercedes-AMG_C63.jpg"><h3>Mercedes C63</h3></div>
+
+</section>
+
+<div class="modal" id="carModal">
+<div class="modal-content">
+<span class="close" onclick="closeCar()">&times;</span>
+<div id="carDetails"></div>
+</div>
+</div>
+
+<div class="modal" id="ticketModal">
+<div class="modal-content">
+<span class="close" onclick="closeTicket()">&times;</span>
+<h2>Rental Quote Request</h2>
+<form onsubmit="sendTicket(event)">
+<input id="fname" placeholder="First Name" required>
+<input id="lname" placeholder="Last Name" required>
+<input id="email" type="email" placeholder="Email" required>
+<input id="country" placeholder="Country">
+<input id="phone" placeholder="Phone Number">
+<textarea id="desc" placeholder="Describe the rental request"></textarea>
+<button type="submit">Request Quote</button>
+</form>
+</div>
+</div>
+
+<footer>
+Luxury rentals operating in New Jersey and New York
+</footer>
+
+<script>
+
+function openTicket(){
+document.getElementById('ticketModal').style.display='flex'
+}
+
+function closeTicket(){
+document.getElementById('ticketModal').style.display='none'
+}
+
+function openCar(name,img){
+let html=`
+<div class="car-page">
+<h2>${name}</h2>
+<img src="${img}">
+<p>Rental periods available:</p>
+<div class="rental-options">
+<div class="option">1 Day</div>
+<div class="option">3 Days</div>
+<div class="option">5 Days</div>
+<div class="option">1 Week</div>
+<div class="option">2 Weeks</div>
+</div>
+<p>For exact pricing please submit a rental ticket.</p>
+<button onclick="openTicket()">Request Quote</button>
+</div>`
+
+document.getElementById('carDetails').innerHTML=html
+
+document.getElementById('carModal').style.display='flex'
+}
+
+function closeCar(){
+document.getElementById('carModal').style.display='none'
+}
+
+function sendTicket(e){
+e.preventDefault()
+
+let body=`Rental Request:%0D%0A%0D%0AFirst Name: ${fname.value}%0D%0ALast Name: ${lname.value}%0D%0AEmail: ${email.value}%0D%0ACountry: ${country.value}%0D%0APhone: ${phone.value}%0D%0A%0D%0ADescription:%0D%0A${desc.value}`
+
+window.location.href=`mailto:brokeboysservices@gmail.com?subject=Rental Quote&body=${body}`
+}
+
+</script>
+
+</body>
+</html>
